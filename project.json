@@ -1,0 +1,25 @@
+{
+  "overview": "A modern student portfolio builder that lets students create professional portfolios by selecting a template and filling in their content. No login required — just pick a template, enter your details, and preview your portfolio instantly.",
+  "features": [
+    "Home page with hero section and call-to-action buttons",
+    "Template selection with 3 distinct portfolio layouts",
+    "Portfolio editor form with name, about, skills, projects, certifications, and contact fields",
+    "Profile image upload UI",
+    "Live portfolio preview in the selected template",
+    "Publish button with confirmation",
+    "Dark gradient glassmorphism design",
+    "Fully responsive for mobile, tablet, and desktop",
+    "Session-only state — no login or database needed"
+  ],
+  "category": "productivity",
+  "tags": [
+    "portfolio",
+    "student",
+    "builder",
+    "resume",
+    "glassmorphism",
+    "dark-theme",
+    "frontend-only"
+  ],
+  "last_updated": "2026-04-13T14:37:21.749Z"
+}

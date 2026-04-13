@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Space Grotesk";
+    --font-body: "DM Sans";
+    --font-mono: "Geist Mono";
+    --radius: 0.75rem;
+
+    --background: 0.98 0.01 0;
+    --foreground: 0.12 0.02 240;
+    --card: 0.97 0.01 0;
+    --card-foreground: 0.12 0.02 240;
+    --popover: 0.95 0.01 0;
+    --popover-foreground: 0.12 0.02 240;
+
+    --primary: 0.65 0.18 190;
+    --primary-foreground: 0.98 0.01 0;
+
+    --secondary: 0.88 0.02 280;
+    --secondary-foreground: 0.12 0.02 240;
+    --muted: 0.85 0.02 0;
+    --muted-foreground: 0.45 0.02 0;
+
+    --accent: 0.6 0.15 300;
+    --accent-foreground: 0.98 0.01 0;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.92 0.01 0;
+    --input: 0.92 0.01 0;
+    --ring: 0.65 0.18 190;
+
+    --chart-1: 0.65 0.18 190;
+    --chart-2: 0.6 0.15 300;
+    --chart-3: 0.55 0.12 350;
+    --chart-4: 0.7 0.14 40;
+    --chart-5: 0.75 0.16 80;
+
+    --sidebar: 0.98 0.01 0;
+    --sidebar-foreground: 0.12 0.02 240;
+    --sidebar-primary: 0.65 0.18 190;
+    --sidebar-primary-foreground: 0.98 0.01 0;
+    --sidebar-accent: 0.88 0.02 280;
+    --sidebar-accent-foreground: 0.12 0.02 240;
+    --sidebar-border: 0.92 0.01 0;
+    --sidebar-ring: 0.65 0.18 190;
+  }
+
+  .dark {
+    --background: 0.1 0.08 280;
+    --foreground: 0.95 0.02 0;
+    --card: 0.14 0.08 280;
+    --card-foreground: 0.95 0.02 0;
+    --popover: 0.18 0.08 280;
+    --popover-foreground: 0.95 0.02 0;
+
+    --primary: 0.65 0.18 190;
+    --primary-foreground: 0.1 0.08 280;
+
+    --secondary: 0.6 0.15 300;
+    --secondary-foreground: 0.9 0.02 0;
+    --muted: 0.25 0.04 280;
+    --muted-foreground: 0.6 0.02 0;
+
+    --accent: 0.65 0.18 190;
+    --accent-foreground: 0.1 0.08 280;
+
+    --destructive: 0.65 0.19 22;
+    --destructive-foreground: 0.95 0.02 0;
+
+    --border: 0.2 0.06 280;
+    --input: 0.2 0.06 280;
+    --ring: 0.65 0.18 190;
+
+    --chart-1: 0.65 0.18 190;
+    --chart-2: 0.6 0.15 300;
+    --chart-3: 0.55 0.12 350;
+    --chart-4: 0.7 0.14 40;
+    --chart-5: 0.75 0.16 80;
+
+    --sidebar: 0.14 0.08 280;
+    --sidebar-foreground: 0.95 0.02 0;
+    --sidebar-primary: 0.65 0.18 190;
+    --sidebar-primary-foreground: 0.1 0.08 280;
+    --sidebar-accent: 0.6 0.15 300;
+    --sidebar-accent-foreground: 0.9 0.02 0;
+    --sidebar-border: 0.2 0.06 280;
+    --sidebar-ring: 0.65 0.18 190;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/fonts/SpaceGrotesk.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/assets/fonts/DMSans.woff2") format("woff2");
+  font-weight: 400 500 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glass {
+    @apply backdrop-blur-md bg-white/[0.08] border border-white/[0.12];
+  }
+
+  .glass-dark {
+    @apply backdrop-blur-md bg-white/[0.05] border border-white/[0.08];
+  }
+
+  .gradient-bg {
+    @apply bg-gradient-to-br from-background via-blue-950 to-purple-950;
+  }
+
+  .shadow-glow {
+    box-shadow: 0 0 30px rgba(0, 200, 255, 0.1);
+  }
+
+  .shadow-elevated {
+    @apply shadow-lg;
+  }
+
+  .hover-lift {
+    @apply transition-smooth hover:scale-[1.02] hover:shadow-elevated;
+  }
+
+  .btn-primary {
+    @apply px-4 py-2 rounded-md bg-primary text-primary-foreground font-semibold transition-smooth hover:opacity-90 hover:scale-105 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2 rounded-md bg-secondary/20 text-foreground border border-secondary/30 font-semibold transition-smooth hover:bg-secondary/30 hover:scale-105 active:scale-95;
+  }
+
+  .fade-in {
+    animation: fadeIn 0.3s ease-out forwards;
+  }
+
+  .slide-up {
+    animation: slideUp 0.4s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
